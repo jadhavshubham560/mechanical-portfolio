@@ -32,7 +32,7 @@ const studies=[
 '650 g → 337 g|48.2% lighter than the aluminum casting. At 50,000 parts/year the estimate fell from 60.00 € to 4.65 €/part, 41.9% below the 8.00 € cap.',
 '3 bar / 0.30 MPa|Calculated notch stress was 9.08 MPa against 9.04 MPa equivalent stress in ANSYS. Maximum principal stress at the port was 5.88 MPa.',
 '300,000 cycles|The fatigue assessment uses a pulsating stress limit. Rig testing at 180 °C is still needed.']]
-const sets=['Battery','P1','P2','P3'].map(k=>files.filter(f=>f.includes('/'+k+'_')))
+const sets=['Battery','P1','P2','P3'].map(k=>files.filter(f=>f.includes('/'+k+'_')&&(k!=='Battery'||/_(TopIso|BottomUnderbody)\.png$/.test(f))))
 const titles=['Mesh','Loads & supports','Von Mises stress','Plastic strain','Total deformation','Elastic strain','Reaction','Topology density','Principal stress']
 function kind(f){return [/mesh/i,/loads/i,/von_mises|equivalent_stress|_stress_/i,/plastic/i,/deformation/i,/elastic/i,/reaction|rivet/i,/density/i,/principal/i].findIndex(r=>r.test(f))}
 const nameOf=f=>f.split('/').pop().replace('.png','').replaceAll('_',' ')
@@ -47,7 +47,7 @@ function openStudy(i){
  let angle='TopIso',type=i===2?0:2
  dlg.innerHTML=`<div class="bar"><small>0${i+1} / Inspection</small><a class="primary" download href="${pdf}">Download report ↓</a><button aria-label="Close">✕</button></div><h2>${title}</h2><span>${tools}</span><p>${intro}</p>
  ${i===2?'<p class="warning">Archive filenames include 24.5 and 27.0 kN. These plots cannot establish the revised loads. Use the v3 report for the 20.7 and 23.0 kN checks.</p>':''}
- <div class="tabs row"></div><div class="row"><select aria-label="Result file"></select>${i?'':'<select aria-label="Orientation" id="angle"><option value="TopIso">Top isometric</option><option value="BottomUnderbody">Bottom underbody</option><option value="">Original export</option></select>'}<button id="enlarge">Full size ↗</button></div>
+ <div class="tabs row"></div><div class="row"><select aria-label="Result file"></select>${i?'':'<select aria-label="Orientation" id="angle"><option value="TopIso">Top isometric</option><option value="BottomUnderbody">Bottom underbody</option></select>'}<button id="enlarge">Full size ↗</button></div>
  <div class="plot"></div><div id="compare"></div><div class="details">${details.map(d=>'<div><b>'+d.split('|')[0]+'</b><p>'+d.split('|')[1]+'</p></div>').join('')}</div>${i?'':'<img width="100%" src="frame.png" alt="Candidate 04 in SolidWorks">'}`
  $('.bar button').onclick=()=>dlg.close()
  const select=$('dialog select')

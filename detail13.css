@@ -1,0 +1,6 @@
+html{--o:#ff6b35}.openStudy,#animate{background:#ff783f!important;color:#14100e!important}.openStudy:hover,#animate:hover{background:#ff905f!important}
+#drive{position:absolute;width:max(100%,850px);bottom:-3%;opacity:.48;pointer-events:none;mask-image:linear-gradient(transparent 8%,black 55%,#0007)}#drive svg{display:block}.cover>a{background:#10141de8}
+footer svg{width:24px;height:24px;vertical-align:middle;margin-right:10px}
+.gallery .brief{border:0;background:transparent;margin:12px 0;padding:0;color:#e3e7ed}.gallery .brief summary{color:#ff9466;cursor:pointer;font-size:15px;padding:8px 0}.gallery .brief>p{margin:8px 0 16px;font-size:17px;color:#e5e9f1}.gallery .brief>div{background:#151a22;padding:20px;border-radius:16px}.gallery .brief dd{color:#d6dbe4}.gallery .brief dt{color:#ff9869}.gallery .brief img{max-height:300px;object-fit:contain}
+#film{width:100%;max-height:63dvh;background:#000;border-radius:15px}.plot img{touch-action:none;cursor:grab}.plot img:active{cursor:grabbing}.plot{background:#121721!important;overflow:hidden}.tools{align-self:center}
+@media(max-width:650px){#drive{bottom:-2%;width:770px}.gallery .brief>div{padding:12px}.gallery .tabs button{font-size:11px}.gallery .note{font-size:13px}}
